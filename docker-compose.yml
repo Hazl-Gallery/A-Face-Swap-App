@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  face-swap-model:
+    image: r8.im/codeplugtech/face-swap@sha256:278a81e7ebb22db98bcba54de985d22cc1abeead2754eb1f2af717247be69b34
+    container_name: face-swap-model
+    networks:
+      - face-swap-network
+    restart: unless-stopped
+
+  streamlit-app:
+    build: .
+    container_name: streamlit-app
+    ports:
+      - "8501:8501"
+    depends_on:
+      - face-swap-model
+    environment:
+      - FACE_SWAP_API_URL=http://face-swap-model:5000/predictions
+    networks:
+      - face-swap-network
+    restart: unless-stopped
+
+networks:
+  face-swap-network:
+    driver: bridge 
