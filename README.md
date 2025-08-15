@@ -44,10 +44,21 @@ A web-based face swap application built with Streamlit that supports both batch 
 
 ## Usage
 
-1. **Upload Swap Image**: Choose the source image containing the face you want to swap from
-2. **Upload Target Images**: Select multiple images where you want the face to be swapped onto
-3. **Process**: Click "Perform Batch Face Swap" to start the batch processing
-4. **Results**: View the processed images with swapped faces in real-time
+### Image Face Swap Mode
+1. **Select Mode**: Choose "Image Face Swap" from the dropdown
+2. **Upload Swap Image**: Choose the source image containing the face you want to swap from
+3. **Upload Target Images**: Select multiple images where you want the face to be swapped onto
+4. **Process**: Click "Perform Batch Face Swap" to start the batch processing
+5. **Results**: View the processed images with swapped faces in real-time
+
+### Video Face Swap Mode
+1. **Select Mode**: Choose "Video Face Swap" from the dropdown
+2. **Upload Swap Image**: Choose the source image containing the face you want to swap from
+3. **Upload Target Video**: Select a video file (MP4, AVI, MOV, MKV)
+4. **Process**: Click "Perform Video Face Swap" to start processing
+5. **Download**: Download the processed video with face swapping applied
+
+**Note**: Video processing may take several minutes depending on video length and system specifications.
 
 ## Architecture
 
@@ -90,16 +101,37 @@ To run locally without Docker:
    streamlit run app.py
    ```
 
-## Supported Image Formats
+## Supported File Formats
 
+### Images
 - JPEG (.jpg, .jpeg)
 - PNG (.png)
 
+### Videos
+- MP4 (.mp4)
+- AVI (.avi)
+- MOV (.mov)
+- MKV (.mkv)
+
 ## Troubleshooting
 
+### General Issues
 - **Connection errors**: Ensure both containers are running and can communicate
-- **Timeout issues**: Large images may take longer to process; consider reducing image size
+- **Port conflicts**: If port 5001 is in use, modify the port mapping in `docker-compose.yml`
 - **Memory issues**: Ensure adequate system memory is available for the face-swap model
+
+### Video Face Swap Issues  
+- **"SETUP_FAILED" error**: The video model requires NVIDIA GPU with TensorRT support
+  - Check if you have an NVIDIA GPU installed
+  - Ensure NVIDIA Docker runtime is properly configured
+  - Consider using image mode instead if GPU is not available
+- **Long processing times**: Video processing is computationally intensive
+  - Reduce video resolution or length for faster processing
+  - Ensure sufficient GPU memory is available
+
+### Image Face Swap Issues
+- **Timeout issues**: Large images may take longer to process; consider reducing image size
+- **Processing failures**: Ensure faces are clearly visible in the uploaded images
 
 ## License
 
