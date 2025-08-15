@@ -1,20 +1,26 @@
 # Face Swap Application
 
-A web-based batch face swap application built with Streamlit that allows users to swap faces from one image onto multiple target images simultaneously.
+A web-based face swap application built with Streamlit that supports both batch image processing and video face swapping.
 
 ## Features
 
-- **Batch Processing**: Upload one source face and multiple target images for simultaneous processing
-- **Web Interface**: User-friendly Streamlit web application
-- **Real-time Progress**: Progress tracking and status updates during batch processing
-- **Image Preview**: Preview uploaded images and processed results
-- **Error Handling**: Comprehensive error handling for API failures and image processing issues
+- **Dual Mode Operation**: 
+  - **Image Mode**: Batch process multiple images with face swapping
+  - **Video Mode**: Process videos with face swapping
+- **Web Interface**: User-friendly Streamlit web application with mode selection
+- **Real-time Progress**: Progress tracking and status updates during processing
+- **File Preview**: Preview uploaded images and videos before processing
+- **Download Support**: Download processed videos directly from the interface
+- **Error Handling**: Comprehensive error handling with user-friendly messages
 - **Docker Support**: Fully containerized with Docker Compose for easy deployment
 
 ## Prerequisites
 
 - Docker and Docker Compose installed on your system
 - At least 4GB of available RAM for the face-swap model
+- **For Video Face Swapping**: NVIDIA GPU with TensorRT support (CUDA-compatible)
+  - The video face swap model requires GPU acceleration
+  - Image face swapping works on CPU-only systems
 
 ## Quick Start
 
